@@ -17,11 +17,41 @@
   #scene { position:fixed; inset:0; }
   #scene canvas { display:block; touch-action:none; }
 
+  :root { --navH:58px; }
   .hud { position:fixed; z-index:10; }
+  /* ---------- 상단 메뉴 (주희 교육포털) ---------- */
+  #mainNav {
+    position:fixed; top:0; left:0; right:0; z-index:40;
+    height:calc(var(--navH) + env(safe-area-inset-top, 0px));
+    padding:env(safe-area-inset-top, 0px) 16px 0;
+    display:flex; align-items:center; gap:14px;
+    background:rgba(255,248,238,.97); color:#14304a;
+    border-bottom:1px solid rgba(20,48,74,.12);
+    box-shadow:0 2px 14px rgba(0,20,40,.18);
+  }
+  #mainNav a { text-decoration:none; color:inherit; }
+  .navBrand { display:flex; align-items:center; gap:9px; flex:none; min-width:0; }
+  .navBrandMark {
+    width:38px; height:38px; flex:none; display:grid; place-items:center;
+    background:#0e6e6b; color:#fff; font-size:19px; font-weight:800;
+    border-radius:10px; box-shadow:3px 3px 0 #f4c542;
+  }
+  .navBrandText { line-height:1.12; white-space:nowrap; }
+  .navBrandText strong { display:block; font-size:17px; font-weight:800; letter-spacing:-.02em; }
+  .navBrandText small { display:block; font-size:9px; font-weight:700; letter-spacing:.18em; color:#5b7488; }
+  .navLinks { margin-left:auto; display:flex; align-items:center; gap:4px; }
+  .navLinks a, .navLinks .navCurrent {
+    padding:8px 13px; border-radius:999px; font-size:14.5px; font-weight:700;
+    white-space:nowrap; line-height:1.2;
+  }
+  .navLinks a:hover { background:rgba(14,110,107,.12); }
+  .navLinks a:focus-visible, .navBrand:focus-visible { outline:3px solid #0e6e6b; outline-offset:2px; }
+  .navLinks .navCurrent { background:#ff6a3d; color:#fff; box-shadow:0 4px 12px rgba(255,106,61,.35); }
   /* ---------- 상단 텔레메트리 ---------- */
   #topbar {
-    top:0; left:0; right:0; display:flex; align-items:flex-start; gap:8px;
-    padding:calc(8px + env(safe-area-inset-top, 0px)) 10px 0;
+    top:calc(var(--navH) + env(safe-area-inset-top, 0px)); left:0; right:0;
+    display:flex; align-items:flex-start; gap:8px;
+    padding:8px 10px 0;
     pointer-events:none;
   }
   #telemetry { display:flex; gap:6px; flex-wrap:wrap; pointer-events:none; }
@@ -47,7 +77,7 @@
 
   /* ---------- 목표 안내 ---------- */
   #objective {
-    top:calc(74px + env(safe-area-inset-top, 0px)); left:50%; transform:translateX(-50%);
+    top:calc(var(--navH) + 74px + env(safe-area-inset-top, 0px)); left:50%; transform:translateX(-50%);
     display:flex; align-items:center; gap:10px; white-space:nowrap;
     background:rgba(10,24,38,.66); border:1px solid rgba(255,178,122,.45);
     padding:7px 16px 7px 12px; border-radius:999px; backdrop-filter:blur(6px);
@@ -61,7 +91,7 @@
   #objective .dist { color:#ffc79b; font-variant-numeric:tabular-nums; }
 
   #toast {
-    top:calc(122px + env(safe-area-inset-top, 0px)); left:50%; transform:translate(-50%,-8px);
+    top:calc(var(--navH) + 122px + env(safe-area-inset-top, 0px)); left:50%; transform:translate(-50%,-8px);
     background:rgba(8,20,32,.85); border:1px solid rgba(140,200,240,.4);
     padding:9px 18px; border-radius:10px; font-size:14px; font-weight:600;
     opacity:0; transition:opacity .25s, transform .25s; pointer-events:none; text-align:center;
@@ -71,7 +101,7 @@
 
   /* ---------- 자세 지시계 ---------- */
   #attitude {
-    left:12px; top:calc(150px + env(safe-area-inset-top, 0px));
+    left:12px; top:calc(var(--navH) + 150px + env(safe-area-inset-top, 0px));
     width:76px; height:76px; border-radius:50%; overflow:hidden;
     border:2px solid rgba(200,230,250,.55); background:#3d7ca8;
     box-shadow:0 4px 14px rgba(0,20,40,.35);
@@ -91,7 +121,7 @@
 
   /* ---------- 시작 / 종료 카드 ---------- */
   .card {
-    left:50%; top:50%; transform:translate(-50%,-50%);
+    left:50%; top:calc(50% + var(--navH) / 2); transform:translate(-50%,-50%);
     width:min(420px, 92vw); background:rgba(9,22,36,.88);
     border:1px solid rgba(140,200,240,.35); border-radius:18px;
     padding:24px 26px 22px; backdrop-filter:blur(10px);
@@ -120,7 +150,7 @@
 
   /* ---------- 설정 패널 ---------- */
   #settings {
-    top:calc(58px + env(safe-area-inset-top, 0px)); right:10px; width:min(300px, 88vw);
+    top:calc(var(--navH) + 58px + env(safe-area-inset-top, 0px)); right:10px; width:min(300px, 88vw);
     background:rgba(9,22,36,.92); border:1px solid rgba(140,200,240,.35);
     border-radius:14px; padding:16px 18px; backdrop-filter:blur(10px); z-index:25;
   }
@@ -180,6 +210,14 @@
   }
 
   @media (max-width: 640px) {
+    :root { --navH:52px; }
+    #mainNav { padding-left:10px; padding-right:10px; gap:8px; }
+    .navBrand { gap:7px; }
+    .navBrandMark { width:32px; height:32px; font-size:16px; border-radius:8px; box-shadow:2px 2px 0 #f4c542; }
+    .navBrandText strong { font-size:14px; }
+    .navBrandText small { display:none; }
+    .navLinks { gap:1px; }
+    .navLinks a, .navLinks .navCurrent { padding:6px 7px; font-size:12px; }
     #topbar { flex-wrap:wrap; }
     #telemetry { flex-wrap:nowrap; }
     .chip { min-width:62px; padding:4px 8px 5px; }
@@ -187,10 +225,10 @@
     .chip.optional { display:none; }
     #topButtons { margin-left:auto; }
     #topButtons button { padding:7px 8px; font-size:12px; white-space:nowrap; }
-    #objective { top:calc(112px + env(safe-area-inset-top, 0px)); font-size:13px; padding:6px 13px 6px 9px; }
-    #toast { top:calc(158px + env(safe-area-inset-top, 0px)); }
-    #settings { top:calc(104px + env(safe-area-inset-top, 0px)); }
-    #attitude { width:58px; height:58px; top:calc(162px + env(safe-area-inset-top, 0px)); left:10px; }
+    #objective { top:calc(var(--navH) + 112px + env(safe-area-inset-top, 0px)); font-size:13px; padding:6px 13px 6px 9px; }
+    #toast { top:calc(var(--navH) + 158px + env(safe-area-inset-top, 0px)); }
+    #settings { top:calc(var(--navH) + 104px + env(safe-area-inset-top, 0px)); }
+    #attitude { width:58px; height:58px; top:calc(var(--navH) + 162px + env(safe-area-inset-top, 0px)); left:10px; }
     .stick { width:112px; height:112px; }
     .knob { width:48px; height:48px; }
     #controls { padding-left:12px; padding-right:12px; }
@@ -198,10 +236,27 @@
     .card { padding:20px 20px 18px; }
     .card h1 { font-size:23px; }
   }
+  @media (max-width: 400px) {
+    .navBrandText { display:none; }
+    .navLinks a, .navLinks .navCurrent { padding:6px 6px; font-size:11.5px; }
+  }
 </style>
 </head>
 <body>
 <div id="scene"></div>
+
+<nav id="mainNav" aria-label="주희 교육포털 메뉴">
+  <a class="navBrand" href="https://blluesky.github.io/juhee-education-portal/" aria-label="주희 교육포털 홈">
+    <span class="navBrandMark" aria-hidden="true">주</span>
+    <span class="navBrandText"><strong>주희 교육포털</strong><small>JUHEE EDUCATION</small></span>
+  </a>
+  <div class="navLinks">
+    <a href="https://blluesky.github.io/juhee-education-portal/">홈</a>
+    <a href="https://blluesky.github.io/juhee-education-portal/">포털 소개</a>
+    <a href="https://blluesky.github.io/juhee-education-portal/">수업 프로그램</a>
+    <span class="navCurrent" aria-current="page">드론 시뮬레이션</span>
+  </div>
+</nav>
 
 <div class="hud" id="topbar">
   <div id="telemetry">
